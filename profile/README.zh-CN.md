@@ -24,6 +24,8 @@
 | [PsyGodot](https://github.com/psygames-lab/psygodot/blob/main/README.zh-CN.md) | GDScript SDK，管理实验分段、输入与帧采样、后台写盘和声光校准 | 给 Godot 游戏接入实验任务 |
 | [PsyBridge](https://github.com/psygames-lab/psybridge/blob/main/README.zh-CN.md) | Python 本机服务，管理模拟设备、Lab Streaming Layer（LSL）、串口和 OBS | 配置实验室设备，核对发送记录和录像 |
 | [PsySpec](https://github.com/psygames-lab/psyspec/blob/main/README.zh-CN.md) | 维护 JSON Schema、协议、码表示例及离线核对工具 | 检查单局数据，验证不同引擎的事件是否一致 |
+| [PsyUnity](https://github.com/psygames-lab/psyunity/blob/main/README.zh-CN.md) | Unity 包开发骨架 | 用 C# 查看计划对接的 PsySpec 版本 |
+| [PsyUnreal](https://github.com/psygames-lab/psyunreal/blob/main/README.zh-CN.md) | Unreal Engine 插件开发骨架 | 用 C++ 或蓝图查看计划对接的 PsySpec 版本 |
 
 **公开游戏**　[Pacman](https://github.com/psygames-lab/pacman) 是迷宫追逐游戏，[GDTaiko](https://github.com/psygames-lab/GDTaiko) 是节奏游戏。游戏仓库管理玩法、素材、事件定义和任务专属指标。接入情况与资源许可见各项目说明。
 
@@ -120,7 +122,7 @@ SDK 用单调时钟记录整数微秒。Godot、浏览器、Bridge 和采集设�
 
 ## 后续规划
 
-每列列出了一个 SDK 和对应的游戏合集规划。PsyGodot 和 PsyWeb 已可用。规划中的 PsyUnity 和 PsyUnreal 将沿用同一套会话文件格式和可选的 WebSocket 连接。
+每列列出了一个 SDK 和对应的游戏合集规划。PsyGodot 和 PsyWeb 已能采集会话。PsyUnity 和 PsyUnreal 已建立开发仓库，事件采集和可选的 PsyBridge 连接仍在规划中。
 
 ![GodotGames、WebGames、UnityGames 和 UnrealGames 分别对应四种引擎的 SDK。SDK 会话文件和可选的 Bridge 日志将供 PsyBench 和 PsyAnalysis 使用。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.png)
 
