@@ -6,11 +6,11 @@
 
 ## Architecture
 
-PsySpec defines the format. Choose one SDK to record a session locally. Connect it to PsyBridge over WebSocket only when you need equipment.
+Choose **PsyWeb** for a browser task or **PsyGodot** for a Godot game. Both can save the same behavioral files offline. Dashed arrows show what PsySpec defines. Solid arrows show where data goes during a run.
 
-![PsyGodot and PsyWeb follow PsySpec. Each can use PsyBridge for LSL or serial markers and OBS recording.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.webp)
+![PsyGodot and PsyWeb follow PsySpec. Each can use PsyBridge for LSL or serial markers and OBS recording.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.png)
 
-The game detects a hit. The study's rules determine whether the SDK requests a marker. PsyBridge sends the codes in order.
+For example, the SDK logs every response locally. If the study marks only hits, a hit also triggers a WebSocket request to PsyBridge. The service sends the marker via LSL or serial and can control OBS recording. The EEG system keeps the raw signal. [Follow one marker through a session](https://github.com/psygames-lab/psybridge#how-a-session-works).
 
 ## Repositories
 
@@ -102,11 +102,11 @@ SDK timestamps use monotonic clocks in microseconds. Align the clocks before com
 
 ## Roadmap
 
-These four modules are planned. They would share the session format used by PsyWeb and PsyGodot today.
+Each column pairs an SDK with its proposed game collection. PsyGodot and PsyWeb are available today. PsyUnity and PsyUnreal would use the same file format and optional WebSocket connection.
 
-![Planned SDKs PsyUnity and PsyUnreal would write session data for PsyBench and PsyAnalysis.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.webp)
+![GodotGames, WebGames, UnityGames and UnrealGames pair with their engine SDKs. Session files and optional Bridge logs feed the planned PsyBench and PsyAnalysis tools.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.png)
 
-We plan to organize games by engine in `godotgames`, `webgames` and `unitygames`. PsyUnity would support C# and PsyUnreal would support C++ and Blueprint. PsyBench would let researchers replay and annotate a session. PsyAnalysis would handle Hierarchical Event Descriptors (HED), format conversion, quality checks and statistics. Eye tracking, ECG and EDA are proposed integrations.
+**PsyBench** would let researchers replay and annotate sessions. **PsyAnalysis** would support Hierarchical Event Descriptors (HED), format conversion, quality checks and statistics. Eye tracking, ECG and EDA are proposed integrations.
 
 ## Contributing
 

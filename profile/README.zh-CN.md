@@ -8,11 +8,11 @@
 
 ## 系统架构
 
-PsySpec 定义数据格式。每款游戏选择一个 SDK 就能在本地记录行为，需要设备时再连接 PsyBridge。
+网页游戏使用 **PsyWeb**，Godot 游戏使用 **PsyGodot**。两者都能离线保存相同格式的行为数据。图中虚线表示 PsySpec 定义的规范，实线表示运行时的数据流向。
 
-![PsySpec 定义两端的事件格式。PsyGodot 或 PsyWeb 可通过 PsyBridge 将标记发往 LSL 或串口，并控制 OBS 录像。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.webp)
+![PsySpec 定义两端的事件格式。PsyGodot 或 PsyWeb 可通过 PsyBridge 将标记发往 LSL 或串口，并控制 OBS 录像。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.png)
 
-**游戏定义事件，研究者决定哪些事件需要打标。** 例如，游戏判定一次响应是否命中，研究者在码表中指定只给命中打标。SDK 在事件发生处记录时间，显式调用打标接口且匹配规则时才申请发码。Bridge 按顺序发送并记录结果。
+**游戏定义事件，研究者决定哪些事件需要打标。** 例如，游戏判定一次响应是否命中，研究者在码表中指定只给命中打标。SDK 在事件发生处记录时间，显式调用打标接口且匹配规则时才申请发码。Bridge 按顺序发送并记录结果。[查看一次打标的通信时序](https://github.com/psygames-lab/psybridge/blob/main/README.zh-CN.md#服务架构)。
 
 **设备连接是可选的。** 两个 SDK 通过 `ws://127.0.0.1:18761/v1` 与本机服务配对、对时和交换标记回执。一次只允许一个活动设备会话。原始 EEG 信号由采集系统记录，游戏和 Bridge 都不转发脑电数据。
 
@@ -120,9 +120,11 @@ SDK 用单调时钟记录整数微秒。Godot、浏览器、Bridge 和采集设�
 
 ## 后续规划
 
-下图中的四个模块都在规划中，将沿用 PsyWeb 和 PsyGodot 的会话格式。游戏合集按引擎组织。PsyBench 计划支持回放和标注，PsyAnalysis 计划支持 HED、转换、质控和统计。眼动、心电与皮电接入尚处于提议阶段。
+每列列出了一个 SDK 和对应的游戏合集规划。PsyGodot 和 PsyWeb 已可用。规划中的 PsyUnity 和 PsyUnreal 将沿用同一套会话文件格式和可选的 WebSocket 连接。
 
-![规划中的 PsyUnity 与 PsyUnreal 将生成会话数据，供 PsyBench 回放标注、PsyAnalysis 转换分析。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.webp)
+![GodotGames、WebGames、UnityGames 和 UnrealGames 分别对应四种引擎的 SDK。SDK 会话文件和可选的 Bridge 日志将供 PsyBench 和 PsyAnalysis 使用。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.png)
+
+**PsyBench** 计划支持会话可视化、回放和标注。**PsyAnalysis** 计划支持 HED 标注、格式转换、质控和统计分析。眼动、心电与皮电接入仍处于提议阶段。
 
 ## 参与开发
 
