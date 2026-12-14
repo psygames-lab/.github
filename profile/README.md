@@ -6,32 +6,11 @@
 
 ## Architecture
 
-Choose one SDK for your game. Both SDKs write session files locally and can connect to PsyBridge over WebSocket. The dotted arrows show which components follow PsySpec. You can run a session without installing PsySpec.
+PsySpec defines the format. Choose one SDK to record a session locally. Connect it to PsyBridge over WebSocket only when you need equipment.
 
-```mermaid
-flowchart TB
-    S("PsySpec<br/>Events and protocol"):::spec
-    G("PsyGodot<br/>Godot games"):::sdk
-    W("PsyWeb<br/>Browser games"):::sdk
-    D[("Behavioral data")]:::data
-    B("PsyBridge<br/>Local WebSocket service"):::bridge
-    S -.-> G
-    S -.-> W
-    S -.-> B
-    G --> D
-    W --> D
-    G <---> B
-    W <---> B
-    B --> L("LSL markers"):::sdk
-    B --> P("Serial markers"):::sdk
-    B --> O("OBS recording"):::sdk
-    classDef sdk fill:#f6ebe4,stroke:#c8aaa0,color:#873b21
-    classDef spec fill:#fff2c2,stroke:#cd8c15,color:#784300
-    classDef bridge fill:#deebff,stroke:#4176cf,color:#183f87
-    classDef data fill:#f3f4f6,stroke:#94a3b8,color:#273449
-```
+![PsyGodot and PsyWeb follow PsySpec. Each can use PsyBridge for LSL or serial markers and OBS recording.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.webp)
 
-The game decides whether a response was a hit. The researcher decides which responses need markers. The SDK timestamps each response and applies the study's rules when the game explicitly requests a marker. PsyBridge sends the selected codes in order.
+The game detects a hit. The study's rules determine whether the SDK requests a marker. PsyBridge sends the codes in order.
 
 ## Repositories
 
@@ -123,38 +102,14 @@ SDK timestamps use monotonic clocks in microseconds. Align the clocks before com
 
 ## Roadmap
 
-The diagram shows how planned components would use the shared format. Dashed boxes mark future work. PsySpec defines the contract, while the SDKs and PsyBridge exchange messages directly.
+These four modules are planned. They would share the session format used by PsyWeb and PsyGodot today.
 
-```mermaid
-flowchart TB
-    subgraph Engines["Game integration"]
-        G("PsyGodot<br/>GDScript"):::sdk
-        W("PsyWeb<br/>JavaScript"):::sdk
-        U("PsyUnity<br/>C#<br/>Planned"):::future
-        R("PsyUnreal<br/>C++ / Blueprint<br/>Planned"):::future
-    end
-    G --> S("PsySpec<br/>Shared event format"):::spec
-    W --> S
-    U -.-> S
-    R -.-> S
-    S --> D[("Session data")]:::data
-    S --> B("PsyBridge<br/>Device protocol"):::bridge
-    B --> L("EEG markers<br/>and OBS recording"):::sdk
-    B -.-> X("Eye tracking, ECG, EDA<br/>Proposed integrations"):::future
-    D -.-> V("PsyBench · planned<br/>Replay and annotation"):::bench
-    D -.-> A("PsyAnalysis · planned<br/>Conversion and analysis"):::analysis
-    style Engines fill:#f7f8fa,stroke:#c0c6cf,color:#273449
-    classDef sdk fill:#f6ebe4,stroke:#c8aaa0,color:#873b21
-    classDef spec fill:#fff2c2,stroke:#cd8c15,color:#784300
-    classDef bridge fill:#deebff,stroke:#4176cf,color:#183f87
-    classDef data fill:#f3f4f6,stroke:#94a3b8,color:#273449
-    classDef future fill:#f6ebe4,stroke:#997466,color:#713a27,stroke-dasharray:5 4
-    classDef bench fill:#dcfce7,stroke:#229459,color:#14532d,stroke-dasharray:5 4
-    classDef analysis fill:#f3e8ff,stroke:#995ece,color:#592785,stroke-dasharray:5 4
-```
+![Planned SDKs PsyUnity and PsyUnreal would write session data for PsyBench and PsyAnalysis.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.webp)
 
 We plan to organize games by engine in `godotgames`, `webgames` and `unitygames`. PsyUnity would support C# and PsyUnreal would support C++ and Blueprint. PsyBench would let researchers replay and annotate a session. PsyAnalysis would handle Hierarchical Event Descriptors (HED), format conversion, quality checks and statistics. Eye tracking, ECG and EDA are proposed integrations.
 
 ## Contributing
 
 English is our primary development language. We welcome translations and questions in other languages. See the [contribution guide](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md) and [verification results](https://github.com/psygames-lab/psyspec/blob/main/REVIEW.md).
+
+[Browse all eight module logos](https://github.com/psygames-lab/.github/tree/main/profile/assets/marks)

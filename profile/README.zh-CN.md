@@ -8,30 +8,9 @@
 
 ## 系统架构
 
-每款游戏选择一个 SDK。实线表示运行时通信和数据写入，虚线表示 PsySpec 对各模块的格式约定。PsySpec 无需在实验期间运行。
+PsySpec 定义数据格式。每款游戏选择一个 SDK 就能在本地记录行为，需要设备时再连接 PsyBridge。
 
-```mermaid
-flowchart TB
-    S("PsySpec<br/>Events and protocol"):::spec
-    G("PsyGodot<br/>Godot games"):::sdk
-    W("PsyWeb<br/>Browser games"):::sdk
-    D[("Behavioral data")]:::data
-    B("PsyBridge<br/>Local WebSocket service"):::bridge
-    S -.-> G
-    S -.-> W
-    S -.-> B
-    G --> D
-    W --> D
-    G <---> B
-    W <---> B
-    B --> L("LSL markers"):::sdk
-    B --> P("Serial markers"):::sdk
-    B --> O("OBS recording"):::sdk
-    classDef sdk fill:#f6ebe4,stroke:#c8aaa0,color:#873b21
-    classDef spec fill:#fff2c2,stroke:#cd8c15,color:#784300
-    classDef bridge fill:#deebff,stroke:#4176cf,color:#183f87
-    classDef data fill:#f3f4f6,stroke:#94a3b8,color:#273449
-```
+![PsySpec 定义两端的事件格式。PsyGodot 或 PsyWeb 可通过 PsyBridge 将标记发往 LSL 或串口，并控制 OBS 录像。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/architecture.webp)
 
 **游戏定义事件，研究者决定哪些事件需要打标。** 例如，游戏判定一次响应是否命中，研究者在码表中指定只给命中打标。SDK 在事件发生处记录时间，显式调用打标接口且匹配规则时才申请发码。Bridge 按顺序发送并记录结果。
 
@@ -141,36 +120,12 @@ SDK 用单调时钟记录整数微秒。Godot、浏览器、Bridge 和采集设�
 
 ## 后续规划
 
-下图展示各模块与统一规范的关系。虚线框代表规划中的功能。游戏合集按引擎组织。PsyBench 计划支持回放和标注，PsyAnalysis 计划支持 HED、转换、质控和统计。眼动、心电与皮电接入尚处于提议阶段。
+下图中的四个模块都在规划中，将沿用 PsyWeb 和 PsyGodot 的会话格式。游戏合集按引擎组织。PsyBench 计划支持回放和标注，PsyAnalysis 计划支持 HED、转换、质控和统计。眼动、心电与皮电接入尚处于提议阶段。
 
-```mermaid
-flowchart TB
-    subgraph Engines["Game integration"]
-        G("PsyGodot<br/>GDScript"):::sdk
-        W("PsyWeb<br/>JavaScript"):::sdk
-        U("PsyUnity<br/>C#<br/>Planned"):::future
-        R("PsyUnreal<br/>C++ / Blueprint<br/>Planned"):::future
-    end
-    G --> S("PsySpec<br/>Shared event format"):::spec
-    W --> S
-    U -.-> S
-    R -.-> S
-    S --> D[("Session data")]:::data
-    S --> B("PsyBridge<br/>Device protocol"):::bridge
-    B --> L("EEG markers<br/>and OBS recording"):::sdk
-    B -.-> X("Eye tracking, ECG, EDA<br/>Proposed integrations"):::future
-    D -.-> V("PsyBench · planned<br/>Replay and annotation"):::bench
-    D -.-> A("PsyAnalysis · planned<br/>Conversion and analysis"):::analysis
-    style Engines fill:#f7f8fa,stroke:#c0c6cf,color:#273449
-    classDef sdk fill:#f6ebe4,stroke:#c8aaa0,color:#873b21
-    classDef spec fill:#fff2c2,stroke:#cd8c15,color:#784300
-    classDef bridge fill:#deebff,stroke:#4176cf,color:#183f87
-    classDef data fill:#f3f4f6,stroke:#94a3b8,color:#273449
-    classDef future fill:#f6ebe4,stroke:#997466,color:#713a27,stroke-dasharray:5 4
-    classDef bench fill:#dcfce7,stroke:#229459,color:#14532d,stroke-dasharray:5 4
-    classDef analysis fill:#f3e8ff,stroke:#995ece,color:#592785,stroke-dasharray:5 4
-```
+![规划中的 PsyUnity 与 PsyUnreal 将生成会话数据，供 PsyBench 回放标注、PsyAnalysis 转换分析。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.webp)
 
 ## 参与开发
 
 项目优先使用英文开发，欢迎中文提问和贡献翻译。参见[贡献指南](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md)。
+
+[查看八个模块的标志](https://github.com/psygames-lab/.github/tree/main/profile/assets/marks)
