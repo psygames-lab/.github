@@ -1,6 +1,6 @@
 # PsyGames Lab
 
-[English](https://github.com/psygames-lab) · [贡献指南](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md)
+[English](https://github.com/psygames-lab) · [官网](https://psygames-lab.github.io/) · [贡献指南](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md)
 
 **用游戏研究行为与脑活动。** PsyGames Lab 提供 Godot 和浏览器两套采集 SDK，让同一项实验在不同引擎中使用相同的事件格式。只采行为时，游戏可以独立运行。需要同步脑电（EEG）标记或录制实验过程时，再接入本机的 PsyBridge。
 

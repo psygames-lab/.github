@@ -1,6 +1,6 @@
 # PsyGames Lab
 
-[简体中文](https://github.com/psygames-lab/.github/blob/main/profile/README.zh-CN.md) · [Quick start](#quick-start) · [Repositories](#repositories) · [Roadmap](#roadmap) · [Contributing](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md)
+[简体中文](https://github.com/psygames-lab/.github/blob/main/profile/README.zh-CN.md) · [Website](https://psygames-lab.github.io/) · [Quick start](#quick-start) · [Repositories](#repositories) · [Roadmap](#roadmap) · [Contributing](https://github.com/psygames-lab/.github/blob/main/CONTRIBUTING.md)
 
 **Record game behavior and synchronize events with lab equipment.** A browser task and a Godot game can share the same event format and marker rules. Start with behavioral data alone. Add PsyBridge when you need EEG markers or an OBS recording.
 
