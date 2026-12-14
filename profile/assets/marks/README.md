@@ -1,6 +1,6 @@
 # PsyGames Lab module logos
 
-Each link opens a 432 × 432 PNG on a warm ivory background.
+Each link opens a 1254 × 1254 PNG with a transparent background. The purple artwork has the strongest contrast on light surfaces.
 
 ## Available modules
 
