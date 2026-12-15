@@ -4,7 +4,7 @@ Use English by default for new APIs, identifiers, comments, documentation, examp
 
 ## Where to make a change
 
-- Change a game's scoring, stimuli or task-specific events in its own repository.
+- Change a game's scoring, stimuli or task-specific events in `games/<game_id>/` in the appropriate collection (`webgames`, `godotgames`, `unitygames` or `unrealgames`). Keep the game ID stable when moving a project.
 - Change event capture in [PsyGodot](https://github.com/psygames-lab/psygodot) or [PsyWeb](https://github.com/psygames-lab/psyweb). Put device drivers and recording control in [PsyBridge](https://github.com/psygames-lab/psybridge).
 - For a shared event or protocol change, update [PsySpec](https://github.com/psygames-lab/psyspec) and check both clients against the same example. Link related pull requests so reviewers can test them together.
 

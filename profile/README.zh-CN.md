@@ -24,10 +24,10 @@
 | [PsyGodot](https://github.com/psygames-lab/psygodot/blob/main/README.zh-CN.md) | GDScript SDK，管理实验分段、输入与帧采样、后台写盘和声光校准 | 给 Godot 游戏接入实验任务 |
 | [PsyBridge](https://github.com/psygames-lab/psybridge/blob/main/README.zh-CN.md) | Python 本机服务，管理模拟设备、Lab Streaming Layer（LSL）、串口和 OBS | 配置实验室设备，核对发送记录和录像 |
 | [PsySpec](https://github.com/psygames-lab/psyspec/blob/main/README.zh-CN.md) | 维护 JSON Schema、协议、码表示例及离线核对工具 | 检查单局数据，验证不同引擎的事件是否一致 |
-| [PsyUnity](https://github.com/psygames-lab/psyunity/blob/main/README.zh-CN.md) | Unity 包开发骨架 | 用 C# 查看计划对接的 PsySpec 版本 |
-| [PsyUnreal](https://github.com/psygames-lab/psyunreal/blob/main/README.zh-CN.md) | Unreal Engine 插件开发骨架 | 用 C++ 或蓝图查看计划对接的 PsySpec 版本 |
+| [PsyUnity](https://github.com/psygames-lab/psyunity/blob/main/README.zh-CN.md) | Unity 本地会话记录和定步长回放校验 | 用 C# 记录行为并校验回放 |
+| [PsyUnreal](https://github.com/psygames-lab/psyunreal/blob/main/README.zh-CN.md) | Unreal Engine 会话记录 | 使用离线标记或 PsyBridge 模拟设备 |
 
-**公开游戏**　迷宫游戏仓库按技术栈命名，分别为 [pacman-godot](https://github.com/psygames-lab/pacman-godot)、[pacman-canvas](https://github.com/psygames-lab/pacman-canvas)、[pacman-phaser](https://github.com/psygames-lab/pacman-phaser)、[pacman-three](https://github.com/psygames-lab/pacman-three)。[GDTaiko](https://github.com/psygames-lab/GDTaiko) 是节奏游戏。游戏仓库管理玩法、素材、事件定义和任务专属指标。接入情况与资源许可见各项目说明。
+**游戏合集**　游戏按引擎放在 [Web Games](https://github.com/psygames-lab/webgames)、[Godot Games](https://github.com/psygames-lab/godotgames)、[Unity Games](https://github.com/psygames-lab/unitygames) 和 [Unreal Games](https://github.com/psygames-lab/unrealgames) 的 `games/<game_id>/` 下。启动方式、采集功能和资源许可见各游戏说明。[GDTaiko](https://github.com/psygames-lab/GDTaiko) 是节奏游戏。
 
 [查看后续规划](#后续规划)
 
@@ -122,7 +122,7 @@ SDK 用单调时钟记录整数微秒。Godot、浏览器、Bridge 和采集设�
 
 ## 后续规划
 
-每列列出了一个 SDK 和对应的游戏合集规划。PsyGodot 和 PsyWeb 已能采集会话。PsyUnity 和 PsyUnreal 已建立开发仓库，事件采集和可选的 PsyBridge 连接仍在规划中。
+每列对应一个采集 SDK 及其游戏合集。各游戏支持的记录模式和设备连接方式见项目说明。
 
 ![GodotGames、WebGames、UnityGames 和 UnrealGames 分别对应四种引擎的 SDK。SDK 会话文件和可选的 Bridge 日志将供 PsyBench 和 PsyAnalysis 使用。](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.png)
 

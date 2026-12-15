@@ -20,10 +20,10 @@ For example, the SDK logs every response locally. If the study marks only hits, 
 | [PsyGodot](https://github.com/psygames-lab/psygodot) | Captures events in GDScript, writes files in the background and provides a calibration scene. | [Godot example](https://github.com/psygames-lab/psygodot#record-a-session) |
 | [PsyBridge](https://github.com/psygames-lab/psybridge) | Connects one local session at a time to Lab Streaming Layer (LSL), serial devices or OBS Studio. | [Device setup](https://github.com/psygames-lab/psybridge#devices) |
 | [PsySpec](https://github.com/psygames-lab/psyspec) | Defines the event schema and wire protocol. Checks saved sessions and compares both SDKs. | [Cross-engine verification](https://github.com/psygames-lab/psyspec#verify-both-sdks) |
-| [PsyUnity](https://github.com/psygames-lab/psyunity) | Unity package scaffold. Exposes target PsySpec versions in C#. | [Try the package](https://github.com/psygames-lab/psyunity#try-the-unity-package) |
-| [PsyUnreal](https://github.com/psygames-lab/psyunreal) | Unreal Engine plugin scaffold. Exposes target PsySpec versions in C++ and Blueprint. | [Try the plugin](https://github.com/psygames-lab/psyunreal#try-the-unreal-engine-plugin) |
+| [PsyUnity](https://github.com/psygames-lab/psyunity) | Records local sessions and verifies fixed-step replay in Unity. | [Try the package](https://github.com/psygames-lab/psyunity#try-the-unity-package) |
+| [PsyUnreal](https://github.com/psygames-lab/psyunreal) | Records Unreal Engine sessions with optional offline or PsyBridge Mock markers. | [Try the plugin](https://github.com/psygames-lab/psyunreal#try-the-unreal-engine-plugin) |
 
-The maze game repositories are named by engine. [pacman-godot](https://github.com/psygames-lab/pacman-godot), [pacman-canvas](https://github.com/psygames-lab/pacman-canvas), [pacman-phaser](https://github.com/psygames-lab/pacman-phaser) and [pacman-three](https://github.com/psygames-lab/pacman-three) each run independently. [GDTaiko](https://github.com/psygames-lab/GDTaiko) is a rhythm game. Each game maintains its own assets, event definitions and task-specific measures. Check its repository for supported features and licensing.
+Find games under `games/<game_id>/` in [Web Games](https://github.com/psygames-lab/webgames), [Godot Games](https://github.com/psygames-lab/godotgames), [Unity Games](https://github.com/psygames-lab/unitygames) and [Unreal Games](https://github.com/psygames-lab/unrealgames). Each game README covers setup, recording and licensing. [GDTaiko](https://github.com/psygames-lab/GDTaiko) is a rhythm game.
 
 ## Quick start
 
@@ -104,7 +104,7 @@ SDK timestamps use monotonic clocks in microseconds. Align the clocks before com
 
 ## Roadmap
 
-Each column pairs an SDK with its proposed game collection. PsyGodot and PsyWeb can record sessions today. PsyUnity and PsyUnreal have starter repositories. Event capture and optional PsyBridge connections are planned for both.
+Each column pairs a recording SDK with its game collection. Check the game README for supported recording modes and device connections.
 
 ![GodotGames, WebGames, UnityGames and UnrealGames pair with their engine SDKs. Session files and optional Bridge logs feed the planned PsyBench and PsyAnalysis tools.](https://raw.githubusercontent.com/psygames-lab/.github/main/profile/assets/roadmap.png)
 
