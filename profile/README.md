@@ -23,7 +23,7 @@ For example, the SDK logs every response locally. If the study marks only hits, 
 | [PsyUnity](https://github.com/psygames-lab/psyunity) | Unity package scaffold. Exposes target PsySpec versions in C#. | [Try the package](https://github.com/psygames-lab/psyunity#try-the-unity-package) |
 | [PsyUnreal](https://github.com/psygames-lab/psyunreal) | Unreal Engine plugin scaffold. Exposes target PsySpec versions in C++ and Blueprint. | [Try the plugin](https://github.com/psygames-lab/psyunreal#try-the-unreal-engine-plugin) |
 
-Explore [Pacman](https://github.com/psygames-lab/pacman), a maze game, and [GDTaiko](https://github.com/psygames-lab/GDTaiko), a rhythm game. Each game maintains its own assets, event definitions and task-specific measures. Check its repository for supported features and licensing.
+The maze game repositories are named by engine. [pacman-godot](https://github.com/psygames-lab/pacman-godot), [pacman-canvas](https://github.com/psygames-lab/pacman-canvas), [pacman-phaser](https://github.com/psygames-lab/pacman-phaser) and [pacman-three](https://github.com/psygames-lab/pacman-three) each run independently. [GDTaiko](https://github.com/psygames-lab/GDTaiko) is a rhythm game. Each game maintains its own assets, event definitions and task-specific measures. Check its repository for supported features and licensing.
 
 ## Quick start
 

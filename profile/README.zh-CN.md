@@ -27,7 +27,7 @@
 | [PsyUnity](https://github.com/psygames-lab/psyunity/blob/main/README.zh-CN.md) | Unity 包开发骨架 | 用 C# 查看计划对接的 PsySpec 版本 |
 | [PsyUnreal](https://github.com/psygames-lab/psyunreal/blob/main/README.zh-CN.md) | Unreal Engine 插件开发骨架 | 用 C++ 或蓝图查看计划对接的 PsySpec 版本 |
 
-**公开游戏**　[Pacman](https://github.com/psygames-lab/pacman) 是迷宫追逐游戏，[GDTaiko](https://github.com/psygames-lab/GDTaiko) 是节奏游戏。游戏仓库管理玩法、素材、事件定义和任务专属指标。接入情况与资源许可见各项目说明。
+**公开游戏**　迷宫游戏仓库按技术栈命名，分别为 [pacman-godot](https://github.com/psygames-lab/pacman-godot)、[pacman-canvas](https://github.com/psygames-lab/pacman-canvas)、[pacman-phaser](https://github.com/psygames-lab/pacman-phaser)、[pacman-three](https://github.com/psygames-lab/pacman-three)。[GDTaiko](https://github.com/psygames-lab/GDTaiko) 是节奏游戏。游戏仓库管理玩法、素材、事件定义和任务专属指标。接入情况与资源许可见各项目说明。
 
 [查看后续规划](#后续规划)
 
